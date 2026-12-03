@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, Trash2, CheckCircle2, Sparkles, Edit3 } from 'lucide-react';
+import { Clock, Trash2, CheckCircle2, Sparkles, Edit3, FileText } from 'lucide-react';
 
 export default function QuestionCard({ question, onEdit, onDelete }) {
   const bloomStyles = {
@@ -22,6 +22,15 @@ export default function QuestionCard({ question, onEdit, onDelete }) {
           >
             {question.bloom}
           </span>
+          <span
+            className={`text-xs font-extrabold px-2.5 py-0.5 rounded-lg ${
+              question.tipe === 'Esai'
+                ? 'bg-purple-100 text-purple-800'
+                : 'bg-slate-100 text-slate-700'
+            }`}
+          >
+            {question.tipe}
+          </span>
           <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-lg">
             {question.bab}
           </span>
@@ -43,20 +52,31 @@ export default function QuestionCard({ question, onEdit, onDelete }) {
           {question.pertanyaan}
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-1">
-          {Object.entries(question.opsi).map(([key, val]) => (
-            <div
-              key={key}
-              className={`text-xs px-3 py-2 rounded-xl border ${
-                question.kunci === key
-                  ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-extrabold'
-                  : 'bg-slate-50 border-slate-200/80 text-slate-600 font-medium'
-              }`}
-            >
-              <span className="font-black mr-1">{key}.</span> {val}
+        {question.tipe === 'Esai' ? (
+          <div className="text-xs text-emerald-900 bg-emerald-50/80 border border-emerald-200 rounded-xl px-3.5 py-2.5 flex items-start gap-2 mt-1">
+            <FileText className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+            <span>
+              <strong>Kunci Jawaban Esai:</strong> {question.kunciEsai}
+            </span>
+          </div>
+        ) : (
+          question.opsi && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-1">
+              {Object.entries(question.opsi).map(([key, val]) => (
+                <div
+                  key={key}
+                  className={`text-xs px-3 py-2 rounded-xl border ${
+                    question.kunci === key
+                      ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-extrabold'
+                      : 'bg-slate-50 border-slate-200/80 text-slate-600 font-medium'
+                  }`}
+                >
+                  <span className="font-black mr-1">{key}.</span> {val}
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          )
+        )}
 
         {question.pembahasan && (
           <div className="text-xs text-slate-600 bg-amber-50/70 border border-amber-200/60 rounded-xl px-3 py-2 flex items-start gap-2 mt-2">

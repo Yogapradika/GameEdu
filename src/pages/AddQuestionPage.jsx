@@ -1,10 +1,15 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Save, CheckCircle2, HelpCircle, FileText } from 'lucide-react';
 
-export default function AddQuestionPage({ editingQuestion, onBack, onSaveQuestion }) {
+export default function AddQuestionPage({
+  editingQuestion,
+  defaultBab,
+  onBack,
+  onSaveQuestion,
+}) {
   const [form, setForm] = useState({
     mapel: editingQuestion?.mapel || 'Matematika',
-    bab: editingQuestion?.bab || 'Bab 3 - Barisan dan deret',
+    bab: editingQuestion?.bab || defaultBab || 'Bab 3 - Barisan dan deret',
     tipe: editingQuestion?.tipe || 'Pilihan ganda',
     bloom: editingQuestion?.bloom || 'C3',
     kesulitan: editingQuestion?.kesulitan || 'Sedang',
@@ -101,7 +106,6 @@ export default function AddQuestionPage({ editingQuestion, onBack, onSaveQuestio
           </div>
         )}
 
-        {/* Identitas Soal */}
         <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
           <h2 className="text-base font-black text-slate-900">1. Identitas soal</h2>
 
@@ -115,9 +119,9 @@ export default function AddQuestionPage({ editingQuestion, onBack, onSaveQuestio
                 className="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="Matematika">Matematika</option>
-                <option value="Informatika">Informatika</option>
                 <option value="Biologi">Biologi</option>
-                <option value="Fisika">Fisika</option>
+                <option value="Sejarah">Sejarah</option>
+                <option value="Informatika">Informatika</option>
               </select>
             </div>
 
@@ -131,7 +135,9 @@ export default function AddQuestionPage({ editingQuestion, onBack, onSaveQuestio
               >
                 <option value="Bab 3 - Barisan dan deret">Bab 3 - Barisan dan deret</option>
                 <option value="Bab 2 - Fungsi">Bab 2 - Fungsi</option>
-                <option value="Bab 1 - Bangun Datar">Bab 1 - Bangun Datar</option>
+                <option value="Bab 1 - Eksponen dan logaritma">Bab 1 - Eksponen dan logaritma</option>
+                <option value="Sistem gerak manusia">Sistem gerak manusia</option>
+                <option value="Pergerakan nasional">Pergerakan nasional</option>
               </select>
             </div>
 
@@ -194,7 +200,6 @@ export default function AddQuestionPage({ editingQuestion, onBack, onSaveQuestio
           </div>
         </div>
 
-        {/* Isi Soal & Jawaban */}
         <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-5">
           <h2 className="text-base font-black text-slate-900">
             {form.tipe === 'Pilihan ganda' ? '2. Isi soal & opsi jawaban' : '2. Isi soal & kunci esai'}
@@ -210,7 +215,7 @@ export default function AddQuestionPage({ editingQuestion, onBack, onSaveQuestio
               placeholder={
                 form.tipe === 'Pilihan ganda'
                   ? 'Contoh: Jumlah 10 suku pertama deret 2 + 4 + 6 + ... adalah?'
-                  : 'Contoh: Jelaskan langkah menentukan suku ke-n pada barisan aritmetika beserta contohnya!'
+                  : 'Contoh: Jelaskan langkah menentukan suku ke-n pada barisan aritmetika!'
               }
               className="w-full px-4 py-3 text-sm border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500"
             />

@@ -199,7 +199,7 @@ export default function AuthPage({ onLoginSuccess }) {
           </div>
 
           <div className="relative z-10 flex items-center justify-between text-xs text-blue-200 border-t border-white/15 pt-4">
-            <span>Pendidikan Teknologi Informasi</span>
+            <span>INFORMATIKA</span>
             <span className="font-bold text-white">UNUHA</span>
           </div>
         </div>

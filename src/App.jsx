@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import AuthPage from './pages/AuthPage';
 import DashboardPage from './pages/DashboardPage';
+import BankSoalPage from './pages/BankSoalPage';
 import AddQuestionPage from './pages/AddQuestionPage';
 import {
   CreateSessionPage,
@@ -20,6 +21,7 @@ export default function App() {
   const [activePage, setActivePage] = useState('dashboard');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [editingQuestion, setEditingQuestion] = useState(null);
+  const [selectedBabForAdd, setSelectedBabForAdd] = useState('Bab 3 - Barisan dan deret');
 
   const [questions, setQuestions] = useState(() => {
     const saved = localStorage.getItem('gameedu_questions');
@@ -50,7 +52,7 @@ export default function App() {
       return [savedQuestion, ...prev];
     });
     setEditingQuestion(null);
-    setActivePage('dashboard');
+    setActivePage('bank-soal');
   };
 
   const handleEditQuestion = (question) => {
@@ -62,12 +64,16 @@ export default function App() {
     setQuestions((prev) => prev.filter((q) => q.id !== id));
   };
 
+  const handleImportSharedQuestions = (newQuestions) => {
+    setQuestions((prev) => [...newQuestions, ...prev]);
+  };
+
   if (!user) {
     return <AuthPage onLoginSuccess={handleLoginSuccess} />;
   }
 
   return (
-    <div className="min-h-screen flex bg-slate-50/90">
+    <div className="min-h-screen flex bg-[#F4F7FC]">
       <Sidebar
         activePage={activePage}
         setActivePage={(page) => {
@@ -87,16 +93,29 @@ export default function App() {
           onOpenSidebar={() => setSidebarOpen(true)}
           onQuickAdd={() => {
             setEditingQuestion(null);
+            setSelectedBabForAdd('Bab 3 - Barisan dan deret');
             setActivePage('tambah-soal');
           }}
         />
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-          {(activePage === 'dashboard' || activePage === 'bank-soal') && (
+          {activePage === 'dashboard' && (
             <DashboardPage
               questions={questions}
-              onNavigateAdd={() => {
+              onNavigateSession={() => setActivePage('buat-sesi')}
+              onNavigateBankSoal={() => setActivePage('bank-soal')}
+              onNavigateLaporan={() => setActivePage('laporan')}
+              onNavigatePengaturan={() => setActivePage('pengaturan')}
+              onImportSharedQuestions={handleImportSharedQuestions}
+            />
+          )}
+
+          {activePage === 'bank-soal' && (
+            <BankSoalPage
+              questions={questions}
+              onNavigateAdd={(bab) => {
                 setEditingQuestion(null);
+                setSelectedBabForAdd(bab || 'Bab 3 - Barisan dan deret');
                 setActivePage('tambah-soal');
               }}
               onNavigateSession={() => setActivePage('buat-sesi')}
@@ -108,9 +127,10 @@ export default function App() {
           {activePage === 'tambah-soal' && (
             <AddQuestionPage
               editingQuestion={editingQuestion}
+              defaultBab={selectedBabForAdd}
               onBack={() => {
                 setEditingQuestion(null);
-                setActivePage('dashboard');
+                setActivePage('bank-soal');
               }}
               onSaveQuestion={handleSaveQuestion}
             />

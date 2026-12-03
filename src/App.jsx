@@ -5,14 +5,11 @@ import BankSoalPage from './pages/BankSoalPage';
 import AddQuestionPage from './pages/AddQuestionPage';
 import SesiGamePage from './pages/SesiGamePage';
 import SettingsPage from './pages/SettingsPage';
-import {
-  ClassStudentsPage,
-  ReportsAndSettingsPage,
-} from './pages/SecondaryPages';
+import KelasSiswaPage from './pages/KelasSiswaPage';
+import LaporanPage from './pages/LaporanPage';
 import Sidebar from './components/Sidebar';
 import Topbar from './components/Topbar';
 import { initialQuestions } from './data/initialData';
-
 export default function App() {
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem('gameedu_active_user');
@@ -24,7 +21,6 @@ export default function App() {
   const [editingQuestion, setEditingQuestion] = useState(null);
   const [selectedBabForAdd, setSelectedBabForAdd] = useState('Bab 3 - Barisan dan deret');
 
-  // State navigasi khusus Sesi Game (list vs form)
   const [sesiInitialMode, setSesiInitialMode] = useState('list');
   const [sesiPresetBab, setSesiPresetBab] = useState('Bab 3 - Barisan dan deret');
   const [sesiPresetTemplate, setSesiPresetTemplate] = useState('Speed Clash');
@@ -42,6 +38,11 @@ export default function App() {
     setUser(userData);
     localStorage.setItem('gameedu_active_user', JSON.stringify(userData));
     setActivePage('dashboard');
+  };
+
+  const handleUpdateUser = (updatedUser) => {
+    setUser(updatedUser);
+    localStorage.setItem('gameedu_active_user', JSON.stringify(updatedUser));
   };
 
   const handleLogout = () => {
@@ -161,10 +162,12 @@ export default function App() {
             />
           )}
 
-          {activePage === 'kelas' && <ClassStudentsPage />}
+          {activePage === 'kelas' && <KelasSiswaPage />}
 
           {activePage === 'laporan' && (
-  <ReportsAndSettingsPage mode={activePage} user={user} />
+  <LaporanPage
+    onNavigateBankSoal={() => setActivePage('bank-soal')}
+  />
 )}
 
 {activePage === 'pengaturan' && (

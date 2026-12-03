@@ -4,6 +4,7 @@ import DashboardPage from './pages/DashboardPage';
 import BankSoalPage from './pages/BankSoalPage';
 import AddQuestionPage from './pages/AddQuestionPage';
 import SesiGamePage from './pages/SesiGamePage';
+import SettingsPage from './pages/SettingsPage';
 import {
   ClassStudentsPage,
   ReportsAndSettingsPage,
@@ -162,11 +163,15 @@ export default function App() {
 
           {activePage === 'kelas' && <ClassStudentsPage />}
 
-          {(activePage === 'laporan' || activePage === 'pengaturan') && (
-            <ReportsAndSettingsPage mode={activePage} user={user} />
-          )}
+          {activePage === 'laporan' && (
+  <ReportsAndSettingsPage mode={activePage} user={user} />
+)}
+
+{activePage === 'pengaturan' && (
+  <SettingsPage user={user} />
+)}
         </main>
       </div>
     </div>
   );
-}
+}, 

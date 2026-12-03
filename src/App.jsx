@@ -3,8 +3,8 @@ import AuthPage from './pages/AuthPage';
 import DashboardPage from './pages/DashboardPage';
 import BankSoalPage from './pages/BankSoalPage';
 import AddQuestionPage from './pages/AddQuestionPage';
+import SesiGamePage from './pages/SesiGamePage';
 import {
-  CreateSessionPage,
   ClassStudentsPage,
   ReportsAndSettingsPage,
 } from './pages/SecondaryPages';
@@ -22,6 +22,11 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [editingQuestion, setEditingQuestion] = useState(null);
   const [selectedBabForAdd, setSelectedBabForAdd] = useState('Bab 3 - Barisan dan deret');
+
+  // State navigasi khusus Sesi Game (list vs form)
+  const [sesiInitialMode, setSesiInitialMode] = useState('list');
+  const [sesiPresetBab, setSesiPresetBab] = useState('Bab 3 - Barisan dan deret');
+  const [sesiPresetTemplate, setSesiPresetTemplate] = useState('Speed Clash');
 
   const [questions, setQuestions] = useState(() => {
     const saved = localStorage.getItem('gameedu_questions');
@@ -68,6 +73,13 @@ export default function App() {
     setQuestions((prev) => [...newQuestions, ...prev]);
   };
 
+  const openCreateSesiForm = (bab = 'Bab 3 - Barisan dan deret', template = 'Speed Clash') => {
+    setSesiPresetBab(bab);
+    setSesiPresetTemplate(template);
+    setSesiInitialMode('form');
+    setActivePage('buat-sesi');
+  };
+
   if (!user) {
     return <AuthPage onLoginSuccess={handleLoginSuccess} />;
   }
@@ -78,6 +90,7 @@ export default function App() {
         activePage={activePage}
         setActivePage={(page) => {
           if (page !== 'tambah-soal') setEditingQuestion(null);
+          if (page === 'buat-sesi') setSesiInitialMode('list');
           setActivePage(page);
         }}
         user={user}
@@ -102,7 +115,7 @@ export default function App() {
           {activePage === 'dashboard' && (
             <DashboardPage
               questions={questions}
-              onNavigateSession={() => setActivePage('buat-sesi')}
+              onNavigateSession={(bab, template) => openCreateSesiForm(bab, template)}
               onNavigateBankSoal={() => setActivePage('bank-soal')}
               onNavigateLaporan={() => setActivePage('laporan')}
               onNavigatePengaturan={() => setActivePage('pengaturan')}
@@ -118,7 +131,7 @@ export default function App() {
                 setSelectedBabForAdd(bab || 'Bab 3 - Barisan dan deret');
                 setActivePage('tambah-soal');
               }}
-              onNavigateSession={() => setActivePage('buat-sesi')}
+              onNavigateSession={(bab, template) => openCreateSesiForm(bab, template)}
               onEditQuestion={handleEditQuestion}
               onDeleteQuestion={handleDeleteQuestion}
             />
@@ -136,7 +149,16 @@ export default function App() {
             />
           )}
 
-          {activePage === 'buat-sesi' && <CreateSessionPage questions={questions} />}
+          {activePage === 'buat-sesi' && (
+            <SesiGamePage
+              questions={questions}
+              initialMode={sesiInitialMode}
+              presetBab={sesiPresetBab}
+              presetTemplate={sesiPresetTemplate}
+              onBackToBankSoal={() => setActivePage('bank-soal')}
+              onNavigateLaporan={() => setActivePage('laporan')}
+            />
+          )}
 
           {activePage === 'kelas' && <ClassStudentsPage />}
 

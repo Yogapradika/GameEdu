@@ -4,13 +4,12 @@ import DashboardPage from './pages/DashboardPage';
 import BankSoalPage from './pages/BankSoalPage';
 import AddQuestionPage from './pages/AddQuestionPage';
 import SesiGamePage from './pages/SesiGamePage';
+import SettingsPage from './pages/SettingsPage';
 import KelasSiswaPage from './pages/KelasSiswaPage';
 import LaporanPage from './pages/LaporanPage';
-import PengaturanPage from './pages/PengaturanPage';
 import Sidebar from './components/Sidebar';
 import Topbar from './components/Topbar';
 import { initialQuestions } from './data/initialData';
-
 export default function App() {
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem('gameedu_active_user');
@@ -166,16 +165,14 @@ export default function App() {
           {activePage === 'kelas' && <KelasSiswaPage />}
 
           {activePage === 'laporan' && (
-            <LaporanPage onNavigateBankSoal={() => setActivePage('bank-soal')} />
-          )}
+  <LaporanPage
+    onNavigateBankSoal={() => setActivePage('bank-soal')}
+  />
+)}
 
-          {activePage === 'pengaturan' && (
-            <PengaturanPage
-              user={user}
-              onUpdateUser={handleUpdateUser}
-              onLogout={handleLogout}
-            />
-          )}
+{activePage === 'pengaturan' && (
+  <SettingsPage user={user} />
+)}
         </main>
       </div>
     </div>

@@ -4,10 +4,9 @@ import DashboardPage from './pages/DashboardPage';
 import BankSoalPage from './pages/BankSoalPage';
 import AddQuestionPage from './pages/AddQuestionPage';
 import SesiGamePage from './pages/SesiGamePage';
-import {
-  ClassStudentsPage,
-  ReportsAndSettingsPage,
-} from './pages/SecondaryPages';
+import KelasSiswaPage from './pages/KelasSiswaPage';
+import LaporanPage from './pages/LaporanPage';
+import PengaturanPage from './pages/PengaturanPage';
 import Sidebar from './components/Sidebar';
 import Topbar from './components/Topbar';
 import { initialQuestions } from './data/initialData';
@@ -23,7 +22,6 @@ export default function App() {
   const [editingQuestion, setEditingQuestion] = useState(null);
   const [selectedBabForAdd, setSelectedBabForAdd] = useState('Bab 3 - Barisan dan deret');
 
-  // State navigasi khusus Sesi Game (list vs form)
   const [sesiInitialMode, setSesiInitialMode] = useState('list');
   const [sesiPresetBab, setSesiPresetBab] = useState('Bab 3 - Barisan dan deret');
   const [sesiPresetTemplate, setSesiPresetTemplate] = useState('Speed Clash');
@@ -41,6 +39,11 @@ export default function App() {
     setUser(userData);
     localStorage.setItem('gameedu_active_user', JSON.stringify(userData));
     setActivePage('dashboard');
+  };
+
+  const handleUpdateUser = (updatedUser) => {
+    setUser(updatedUser);
+    localStorage.setItem('gameedu_active_user', JSON.stringify(updatedUser));
   };
 
   const handleLogout = () => {
@@ -160,10 +163,18 @@ export default function App() {
             />
           )}
 
-          {activePage === 'kelas' && <ClassStudentsPage />}
+          {activePage === 'kelas' && <KelasSiswaPage />}
 
-          {(activePage === 'laporan' || activePage === 'pengaturan') && (
-            <ReportsAndSettingsPage mode={activePage} user={user} />
+          {activePage === 'laporan' && (
+            <LaporanPage onNavigateBankSoal={() => setActivePage('bank-soal')} />
+          )}
+
+          {activePage === 'pengaturan' && (
+            <PengaturanPage
+              user={user}
+              onUpdateUser={handleUpdateUser}
+              onLogout={handleLogout}
+            />
           )}
         </main>
       </div>
